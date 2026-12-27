@@ -1,0 +1,32 @@
+nildata 1
+object
+  schema is "djinn.project.v1"
+  name is "nilf-vscode"
+  version is "v1-rc.1"
+  build is an object
+    driver is "cmake-unit"
+    packageFiles is an array
+      item is "CHANGELOG.md"
+      item is "README.md"
+      item is "SECURITY.md"
+      item is "THIRD_PARTY_NOTICES.txt"
+      item is "contributors.md"
+      item is "docs"
+      item is "esbuild.mjs"
+      item is "language-configuration.json"
+      item is "language-configuration.matrix.json"
+      item is "language-configuration.nildata.json"
+      item is "notebook"
+      item is "package-lock.json"
+      item is "package.json"
+      item is "schemas"
+      item is "snippets"
+      item is "src"
+      item is "syntaxes"
+      item is "test"
+      item is "tools"
+      item is "tsconfig.json"
+      item is "tsconfig.test.json"
+    end array
+  end object
+end object

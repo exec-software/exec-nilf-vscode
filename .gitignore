@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out-test/
+*.vsix
+*.log
+/.execute/djinn-void/
+/build/
+/out/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.nycrash
+.DS_Store
