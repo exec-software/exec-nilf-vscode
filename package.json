@@ -30,6 +30,23 @@
     "nildata"
   ],
   "main": "./dist/extension.js",
+  "files": [
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.txt",
+    "dist/extension.js",
+    "language-configuration.json",
+    "language-configuration.matrix.json",
+    "language-configuration.nildata.json",
+    "schemas/nil.project.schema.json",
+    "snippets/matrix.code-snippets",
+    "snippets/ny.code-snippets",
+    "syntaxes/matrix.tmLanguage.json",
+    "syntaxes/nildata.tmLanguage.json",
+    "syntaxes/ny.tmLanguage.json"
+  ],
   "extensionKind": [
     "workspace"
   ],
@@ -81,7 +98,8 @@
     "watch": "node esbuild.mjs --watch",
     "test": "npm run check && npm run test:unit",
     "test:unit": "tsc -p tsconfig.test.json && node --test out-test/test/*.test.js",
-    "package": "npm run test && npm run build && vsce package",
+    "test:package": "npm run build && node --test test/packaged-files.cjs",
+    "package": "npm run test && npm run test:package && vsce package",
     "vscode:prepublish": "npm run build",
     "test:host": "npm run build && node test/run-host.cjs"
   },

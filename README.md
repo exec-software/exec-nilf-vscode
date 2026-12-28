@@ -640,7 +640,7 @@ MIT License. See [LICENSE](LICENSE).
 
 Copyright (C) 2008 - 2026 Execute Software.  All rights reserved.
 
-See the [project contributors](https://github.com/exec-software/exec-nil-framework/blob/master/CONTRIBUTORS.md)
+See the [project contributors](https://github.com/exec-software/exec-nilf/blob/master/CONTRIBUTORS.md)
 for original and community credits.
 
 Bundled dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
@@ -651,21 +651,30 @@ Bundled dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.txt](TH
 
 ## Source package
 
-[NIL Framework](https://github.com/exec-software/exec-nil-framework) mounts this
+[NIL Framework](https://github.com/exec-software/exec-nilf) mounts this
 unit at `vscode`. The [Execute project](djinn.nilf-vscode.nildata) and
 [version](version) identify the source archive independently of SDK releases.
 
 With the [Execute starter kit](https://github.com/exec-software/exec) CMake
 driver installed, set `DJINN` to its `.execute/djinn.an` launcher. Run these
-commands from this repository to inspect the unit and package its sources.
+commands in a clean checkout before installing npm dependencies. Djinn
+audits the checkout, including generated dependency trees if present.
 
 ```sh
 "$DJINN" inspect --project .
 "$DJINN" package --project .
 ```
 
-Find the archive in `.execute/djinn-void/packages/`. For integration testing,
-use a framework checkout that pins this revision. The framework build supplies the shared toolchain. This component has no dedicated CMake target.
+Find the archive in `.execute/djinn-void/packages/`. In a fresh extraction,
+run `npm ci` and `npm run package` with Node.js 24. This runs the unit tests,
+checks the VSIX file list and builds a local extension. The
+[VSIX packaging decision](docs/design/NIL-0209-vsix-source-packaging.md)
+explains how the Git checkout and source archive use the same file list.
+The standalone grammar tests include four Matrix samples. A framework
+checkout uses the live samples instead.
+
+For integration testing, use a framework checkout that pins this revision.
+The framework build supplies the shared toolchain. This component has no dedicated CMake target.
 Run the following from the framework root with its build prerequisites installed.
 
 ```sh

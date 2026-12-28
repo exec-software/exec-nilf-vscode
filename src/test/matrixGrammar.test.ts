@@ -385,7 +385,12 @@ test("Matrix continued clauses keep parameter and argument scopes without persis
 
 test("Matrix representative source corpus tokenizes across lines without leaking string or Ny scopes", async () => {
   const grammar = await loadMatrixGrammar();
-  const samples = path.resolve(process.cwd(), "../matrix/samples");
+  // A framework checkout must exercise its live corpus, even if incomplete.
+  // Standalone source packages carry a snapshot of the same four samples.
+  const live = path.resolve(process.cwd(), "../matrix/samples");
+  const samples = fs.existsSync("../nilf.units.json") || fs.existsSync(live)
+    ? live
+    : path.resolve(process.cwd(), "test/fixtures/matrix");
   for (const file of ["15-telemetry-relay.matrix", "16-names-and-case.matrix", "17-types-and-text.matrix", "18-extensions.matrix"]) {
     let state = INITIAL;
     let rawText = false;
